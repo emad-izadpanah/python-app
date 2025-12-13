@@ -1,0 +1,14 @@
+sentense = input("Enter a sentens: ")
+
+words = sentense.split()
+
+word_dict = {}
+
+for i in words:
+    i = i.lower()
+    if i in word_dict:
+        word_dict[i] += 1
+    else:
+        word_dict[i] = 1
+
+print(word_dict)

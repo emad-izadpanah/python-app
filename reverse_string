@@ -1,0 +1,9 @@
+str= input("input a string: ")
+
+def rev(str):
+    reverse = str[::-1]
+    print(f"The orginal string: {str}\nThe reverse is: {reverse}")
+    return reverse
+
+rev(str)
+    
