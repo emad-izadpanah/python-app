@@ -1,0 +1,17 @@
+def word_line_count(filename):
+    try:
+        with open("filename", "r") as file:
+            lines = file.read()
+            line_count=len(lines)
+            word_count = sum(len(lines.split()) for line in lines)
+
+            print(f"Number of lines: {line_count}")
+            print(f"number of words: {word_count}")
+    except FileNotFoundError:
+        print(f"file {filename} is not there") 
+
+
+word_line_count("s.txt")               
+
+
+
