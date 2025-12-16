@@ -1,0 +1,22 @@
+
+
+def write_items(filename, items):
+    with open(filename, "w") as file:
+        for item in items:
+            file.write(item + "\n")
+
+
+def read_item(filename):
+    try:
+        with open(filename, "r") as file:
+            items = file.readlines()
+            print("Items in the file\n")
+            for item in items:
+                print(item.strip())
+    except FileNotFoundError:
+        print(f"{filename} is not in folder")
+
+
+items = ["baba", "mama", "Amir", "Heidar"]
+write_items("item.txt", items)
+read_item("item.txt")
