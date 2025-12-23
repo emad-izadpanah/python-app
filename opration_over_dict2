@@ -1,0 +1,24 @@
+departments = {
+    "IT": {
+        "Ali": [8, 9, 10],
+        "Sara": [6, 5, 7]
+    },
+    "HR": {
+        "Reza": [7, 8, 8],
+        "Mina": [9, 9, 10]
+    }
+}
+
+result={}
+ 
+for unit, employee in departments.items():
+    pass_employee = {}
+
+    for names, scores in employee.items():
+        avg = sum(scores)/len(scores)
+        if avg>=8:
+            pass_employee[names]= round(avg,2)
+    if pass_employee:
+        result[unit]=pass_employee
+print(result)                
+        
