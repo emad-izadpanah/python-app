@@ -1,0 +1,17 @@
+classes = {
+    "ClassA": {"Ali": [18, 17, 20], "Sara": [10, 9, 12]},
+    "ClassB": {"Reza": [14, 15, 16], "Mina": [19, 20, 18]}
+}
+
+result = {}
+
+for class_name, student in classes.items():
+    passed_student = {}
+
+    for name, scores in student.items():
+        avg = sum(scores)/len(scores)
+        if avg >= 15:
+            passed_student[name] = round(avg, 2)
+    if passed_student:
+        result[class_name] = passed_student
+print(result)
