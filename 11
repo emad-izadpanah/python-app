@@ -1,0 +1,35 @@
+university = {
+    "Computer": {
+        "Ali": {"Math": 18, "Python": 19, "AI": 17},
+        "Sara": {"Math": 10, "Python": 12}
+    },
+    "Mechanical": {
+        "Reza": {"Math": 14, "Physics": 15},
+        "Mina": {}
+    }
+}
+
+
+
+
+
+
+
+
+
+result = {}
+
+for faculty, students in university.items():
+    passed_students = {}
+    for student, course in students.items():
+        if len(course) < 2:
+            continue
+        score = list(course.values())
+        avg = sum(score) / len(score)
+        if avg >= 15:
+            passed_students[student] = round(avg, 2)
+    
+    if passed_students:  # بعد از پردازش همه دانشجویان
+        result[faculty] = passed_students
+
+print(result)
