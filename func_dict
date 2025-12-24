@@ -1,0 +1,34 @@
+students = {
+    "Ali": "18,17,19",
+    "Sara": "10,9,12",
+    "Reza": "15,15,15",
+    "Mina": "20",
+    "Nima": ""
+}
+
+# define a funcion that calculate average of the numbers
+
+
+def calc_avg(score_str):
+    # check if a string is empty, to do nothing
+    if not score_str:
+        return None
+    # changing string to float
+    score = list(map(float, score_str.split(",")))
+    if len(score) < 3:
+        return None
+    avg = sum(score) / len(score)
+    if avg > 15:
+        return round(avg, 2)
+
+    return None
+
+
+result = {}
+
+for name, score_str in students.items():
+    avg = calc_avg(score_str)
+    if avg is not None:
+        result[name] = avg
+
+print(result)
