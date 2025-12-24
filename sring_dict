@@ -1,0 +1,14 @@
+students = {
+    "Ali": "18,17,19",
+    "Sara": "10,9,12",
+    "Reza": "15,15,15",
+    "Mina": "20"
+}
+
+result = {}
+for name, score_str in students.items():
+    score = list(map(float, score_str.split(",")))
+    avg = sum(score) / len(score)
+    if len(score) > 2 and avg >= 15:
+        result[name] = round(avg, 2)
+print(result)
